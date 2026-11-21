@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://kooieddwr7kl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kl0he"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.6, 0.6, 0.6, 0.33333334)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.8, 0.8, 0.8, 0.3764706)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="ToDoPanel" type="Control" unique_id=1102438798]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=848702181]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TabBar" type="TabBar" parent="VBoxContainer" unique_id=1899213468]
+layout_mode = 2
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_kl0he")
+current_tab = 0
+tab_close_display_policy = 2
+drag_to_rearrange_enabled = true
+tab_count = 3
+tab_0/title = "todo"
+tab_1/title = "bbb"
+tab_2/title = "Home page"
+metadata/_edit_use_anchors_ = true
+
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer" unique_id=1064186499]
+layout_mode = 2
+
+[node name="EditorMode" type="CheckButton" parent="VBoxContainer/TopBar" unique_id=2044063547]
+layout_mode = 2
+text = "Editor"
+
+[node name="Save" type="Button" parent="VBoxContainer/TopBar" unique_id=1832099541]
+layout_mode = 2
+text = "Save"
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=111057976]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/MarginContainer" unique_id=1808903245]
+visible = false
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="CodeEdit" type="CodeEdit" parent="VBoxContainer/MarginContainer" unique_id=1043024646]
+visible = false
+layout_mode = 2
+text = "testing [color=red][/color]
+[img][/img]"
+placeholder_text = "Write here"
+minimap_draw = true
+minimap_width = 45
+caret_blink = true
+highlight_all_occurrences = true
+highlight_current_line = true
+draw_control_chars = true
+draw_tabs = true
+draw_spaces = true
+gutters_draw_line_numbers = true
+delimiter_strings = Array[String]([])
+code_completion_enabled = true
+auto_brace_completion_enabled = true
+auto_brace_completion_highlight_matching = true
+
+[node name="HomePage" type="PanelContainer" parent="VBoxContainer/MarginContainer" unique_id=1191105090]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/HomePage" unique_id=147478533]
+layout_mode = 2
+
+[node name="RecentLabel" type="Label" parent="VBoxContainer/MarginContainer/HomePage/VBoxContainer" unique_id=1448865995]
+layout_mode = 2
+text = "Recent notes:"
+
+[node name="Recent" type="ScrollContainer" parent="VBoxContainer/MarginContainer/HomePage/VBoxContainer" unique_id=1258645320]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/HomePage/VBoxContainer/Recent" unique_id=355290567]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EntryTemplate" type="Button" parent="VBoxContainer/MarginContainer/HomePage/VBoxContainer/Recent/VBoxContainer" unique_id=1200239826]
+layout_mode = 2
+text = "todo"
+alignment = 0

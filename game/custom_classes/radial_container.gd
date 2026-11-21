@@ -30,6 +30,11 @@ extends Container
 		rotate_children = val
 		_rearange_children()
 
+@export var max_space := 360.: ## should children also rotate?
+	set(val):
+		max_space = val
+		_rearange_children()
+
 func _ready() -> void:
 	child_entered_tree.connect(_rearange_children)
 	child_exiting_tree.connect(_rearange_children)
@@ -43,8 +48,7 @@ func _ready() -> void:
 func _rearange_children(x = null):
 	var center = get_rect().size/2
 	
-	var deg_space = 360. / get_child_count()
-	print("----")
+	var deg_space = max_space / get_child_count()
 	
 	for child: Control in get_children():
 		if not child is Control: continue
@@ -57,5 +61,3 @@ func _rearange_children(x = null):
 			child.rotation = deg_to_rad(angle_deg)
 		else: 
 			child.rotation = 0
-		
-		print(child.rotation)

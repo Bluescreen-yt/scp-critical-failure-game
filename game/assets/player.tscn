@@ -15,6 +15,10 @@
 [ext_resource type="Script" uid="uid://daemqvd75gfxp" path="res://scripts/blink.gd" id="7_dclhl"]
 [ext_resource type="Script" uid="uid://dbswuae0ohr0r" path="res://abstract_classes/camera_effect/ce_shake.gd" id="7_nknpd"]
 [ext_resource type="Script" uid="uid://3womgmvsvgi0" path="res://components/liquid_container_component.gd" id="7_uovkd"]
+[ext_resource type="Script" uid="uid://cpxr6380hkl4i" path="res://scripts/interactable_bounding_box.gd" id="8_cbn5g"]
+[ext_resource type="Texture2D" uid="uid://4bh1ho3t2opj" path="res://dev_textures/radial_container.png" id="9_m1hsq"]
+[ext_resource type="Script" uid="uid://cyrk7prh8pho3" path="res://custom_classes/radial_container.gd" id="9_pt7v0"]
+[ext_resource type="Script" uid="uid://dh2xwy7n28pln" path="res://custom_classes/interaction_ray.gd" id="13_6kviw"]
 [ext_resource type="Script" uid="uid://c11kpn8w84o4x" path="res://components/f_counter_component.gd" id="15_lgdun"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbn5g"]
@@ -90,7 +94,7 @@ shader = ExtResource("1_insbl")
 shader_parameter/noise = SubResource("NoiseTexture2D_isng4")
 shader_parameter/gradient = SubResource("GradientTexture2D_nsdob")
 shader_parameter/blood_color = Color(0.8444099, 0, 0.38354737, 1)
-shader_parameter/add = 2.76
+shader_parameter/add = 0.57
 
 [sub_resource type="Gradient" id="Gradient_lgdun"]
 
@@ -225,13 +229,41 @@ script = ExtResource("7_dclhl")
 blink_shader = SubResource("ShaderMaterial_0s560")
 blink = NodePath("../../Blink")
 
-[node name="ui" type="Control" parent="CanvasLayer" unique_id=1696711738]
+[node name="Hud" type="Control" parent="CanvasLayer" unique_id=1696711738]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="InteractableBoundingBox" type="Control" parent="CanvasLayer" unique_id=642802380 node_paths=PackedStringArray("interaction_ray")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("8_cbn5g")
+interaction_ray = NodePath("../../Y/Camera-origin/Camera/InteractionRay")
+
+[node name="Center" type="Control" parent="CanvasLayer/InteractableBoundingBox" unique_id=831720221]
+anchors_preset = 0
+
+[node name="RadialContainer" type="Sprite2D" parent="CanvasLayer/InteractableBoundingBox/Center" unique_id=1291497834]
+texture = ExtResource("9_m1hsq")
+
+[node name="Options" type="Container" parent="CanvasLayer/InteractableBoundingBox/Center" unique_id=1145437875]
+layout_mode = 0
+script = ExtResource("9_pt7v0")
+offset = -45.0
+max_space = 90.0
+metadata/_custom_type_script = "uid://cyrk7prh8pho3"
+
+[node name="Label" type="Label" parent="CanvasLayer/InteractableBoundingBox/Center/Options" unique_id=1015221541]
+layout_mode = 2
+text = "> Interaction1"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=400317808]
 mesh = SubResource("CapsuleMesh_isng4")
@@ -267,8 +299,10 @@ target_trauma = 1.0
 shake_smoothness = 0.3
 metadata/_custom_type_script = "uid://dbswuae0ohr0r"
 
-[node name="InteractionRay" type="RayCast3D" parent="Y/Camera-origin/Camera" unique_id=1596719634]
+[node name="InteractionRay" type="RayCast3D" parent="Y/Camera-origin/Camera" unique_id=1193831138]
 target_position = Vector3(0, 0, -3)
+script = ExtResource("13_6kviw")
+metadata/_custom_type_script = "uid://dh2xwy7n28pln"
 
 [node name="AdvancedHealthComponent" type="Node" parent="." unique_id=497971128]
 script = ExtResource("4_mxi64")

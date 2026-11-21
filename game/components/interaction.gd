@@ -9,6 +9,7 @@ signal interacted(state: bool) ## emited when interacted
 enum InteractionType { ## type of interaction
 	BUTTON,
 	SWITCH,
+	PHYS_GRAB,
 }
 
 @export var interaction_name := "Unamed interaction" ## display name

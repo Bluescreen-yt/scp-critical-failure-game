@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cmxc0baj7mtp6" path="res://assets/scp/scp_173.tscn" id="6_e7nro"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pbnwl"]
-size = Vector3(0.25, 0.25, 0.25)
+size = Vector3(0.103515625, 0.25, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wpru5"]
 albedo_texture = ExtResource("2_rs6on")
@@ -58,6 +58,9 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_6gqh4"]
+size = Vector3(0.038706053, 0.105, 0.105)
+
 [sub_resource type="Environment" id="Environment_pbnwl"]
 background_energy_multiplier = 0.2
 ambient_light_energy = 0.0
@@ -98,6 +101,13 @@ volumetric_fog_temporal_reprojection_amount = 0.99
 adjustment_enabled = true
 adjustment_contrast = 1.05
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_isng4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_608ji"]
+size = Vector3(1.1, 1.1, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pbnwl"]
+
 [node name="Node3D" type="Node3D" unique_id=690579098]
 
 [node name="Button" type="Area3D" parent="." unique_id=1223811061]
@@ -106,11 +116,12 @@ script = ExtResource("1_6gqh4")
 metadata/_custom_type_script = "uid://c242ig5a0hxbu"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Button" unique_id=1493219769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07324219, 0, 0)
 shape = SubResource("BoxShape3D_pbnwl")
 
 [node name="Interaction" type="Node" parent="Button" unique_id=132209997]
 script = ExtResource("2_608ji")
-interaction_name = "Interact"
+interaction_name = "Toggle"
 metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
 
 [node name="Player" parent="." unique_id=1495826800 instance=ExtResource("1_coge5")]
@@ -163,7 +174,7 @@ size = Vector3(17.6, 12.3, 15.400001)
 material = SubResource("StandardMaterial3D_wpru5")
 
 [node name="CSGBox3D16" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D14" unique_id=212023914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.450001, -4.6000004, 6.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4501886, -4.591659, 6.6999846)
 operation = 2
 size = Vector3(11.1, 3.9, 2.1000001)
 material = SubResource("StandardMaterial3D_wpru5")
@@ -391,6 +402,229 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 2.2865076, 7.196846
 size = Vector3(0.24, 0.24, 0.24)
 material = SubResource("StandardMaterial3D_hsggt")
 
+[node name="CSGBox3D19" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D" unique_id=838655037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 2.7865076, 6.196846)
+size = Vector3(0.24, 0.24, 0.24)
+material = SubResource("StandardMaterial3D_hsggt")
+
+[node name="Button2" type="Area3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D19" unique_id=1057273102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7683716e-07)
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D19/Button2" unique_id=1340786618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07324219, 0, 0)
+shape = SubResource("BoxShape3D_pbnwl")
+
+[node name="Interaction" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D19/Button2" unique_id=1993178630]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D" unique_id=481162973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 2.4865077, 6.196846)
+size = Vector3(0.24, 0.24, 0.24)
+material = SubResource("StandardMaterial3D_hsggt")
+
+[node name="Button2" type="Area3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D20" unique_id=1823445738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7683716e-07)
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D20/Button2" unique_id=1432373224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07324219, 0, 0)
+shape = SubResource("BoxShape3D_pbnwl")
+
+[node name="Interaction" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D20/Button2" unique_id=1820244580]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction2" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D20/Button2" unique_id=810721209]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D" unique_id=1211250214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 2.4865077, 5.696846)
+size = Vector3(0.1, 0.1, 0.1)
+material = SubResource("StandardMaterial3D_hsggt")
+
+[node name="Button2" type="Area3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D25" unique_id=914593450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7683716e-07)
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D25/Button2" unique_id=1893300507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04009533, 0, 0)
+shape = SubResource("BoxShape3D_6gqh4")
+
+[node name="Interaction" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D25/Button2" unique_id=992711504]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction3" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D25/Button2" unique_id=1088280034]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction4" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D25/Button2" unique_id=1483333528]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction2" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D25/Button2" unique_id=611469896]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D" unique_id=295257893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 2.1865077, 6.196846)
+size = Vector3(0.24, 0.24, 0.24)
+material = SubResource("StandardMaterial3D_hsggt")
+
+[node name="Button2" type="Area3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D21" unique_id=985951876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7683716e-07)
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D21/Button2" unique_id=274863922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07324219, 0, 0)
+shape = SubResource("BoxShape3D_pbnwl")
+
+[node name="Interaction" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D21/Button2" unique_id=812049860]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction2" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D21/Button2" unique_id=1039659485]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction3" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D21/Button2" unique_id=864109901]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D" unique_id=240906364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 1.8865076, 6.196846)
+size = Vector3(0.24, 0.24, 0.24)
+material = SubResource("StandardMaterial3D_hsggt")
+
+[node name="Button2" type="Area3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D22" unique_id=488444907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7683716e-07)
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D22/Button2" unique_id=1606042702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07324219, 0, 0)
+shape = SubResource("BoxShape3D_pbnwl")
+
+[node name="Interaction" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D22/Button2" unique_id=657281911]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction2" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D22/Button2" unique_id=2082827682]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction3" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D22/Button2" unique_id=950628039]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction4" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D22/Button2" unique_id=354682569]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D" unique_id=822585888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 1.5865077, 6.196846)
+size = Vector3(0.24, 0.24, 0.24)
+material = SubResource("StandardMaterial3D_hsggt")
+
+[node name="Button2" type="Area3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D23" unique_id=68938094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7683716e-07)
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D23/Button2" unique_id=1618354414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07324219, 0, 0)
+shape = SubResource("BoxShape3D_pbnwl")
+
+[node name="Interaction" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D23/Button2" unique_id=1758024148]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction2" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D23/Button2" unique_id=783051695]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction3" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D23/Button2" unique_id=298045961]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction4" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D23/Button2" unique_id=780616137]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction5" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D23/Button2" unique_id=1871891165]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="StaticBody3D/CSGCombiner3D" unique_id=62886901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.771504, 1.2865076, 6.196846)
+size = Vector3(0.24, 0.24, 0.24)
+material = SubResource("StandardMaterial3D_hsggt")
+
+[node name="Button2" type="Area3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24" unique_id=245957944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7683716e-07)
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24/Button2" unique_id=569857556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07324219, 0, 0)
+shape = SubResource("BoxShape3D_pbnwl")
+
+[node name="Interaction" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24/Button2" unique_id=523019243]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction2" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24/Button2" unique_id=689165601]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction3" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24/Button2" unique_id=998469299]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction4" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24/Button2" unique_id=659141923]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction5" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24/Button2" unique_id=1010190348]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="Interaction6" type="Node" parent="StaticBody3D/CSGCombiner3D/CSGBox3D24/Button2" unique_id=1945204540]
+script = ExtResource("2_608ji")
+interaction_name = "Interact"
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
 [node name="SpotLight3D" type="SpotLight3D" parent="StaticBody3D" unique_id=1233105897]
 transform = Transform3D(0.08583167, 0.17364818, -0.98106027, -0.015134437, 0.9848078, 0.17298739, 0.9961947, -2.796976e-09, 0.08715577, 11, 10, 3.6999998)
 light_color = Color(0, 0, 1, 1)
@@ -453,3 +687,25 @@ environment = SubResource("Environment_pbnwl")
 
 [node name="SCP-173" parent="." unique_id=2063641992 instance=ExtResource("6_e7nro")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.888376, 2.8670967, 2.3903532)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=710546468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6851778, 1.5494787, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=539660546]
+shape = SubResource("BoxShape3D_isng4")
+
+[node name="InteractComponent" type="Area3D" parent="RigidBody3D/CollisionShape3D" unique_id=1031439839]
+script = ExtResource("1_6gqh4")
+metadata/_custom_type_script = "uid://c242ig5a0hxbu"
+
+[node name="Interaction" type="Node" parent="RigidBody3D/CollisionShape3D/InteractComponent" unique_id=20169803]
+script = ExtResource("2_608ji")
+interaction_name = "Grab"
+interaction_type = 2
+metadata/_custom_type_script = "uid://d4ebkppo5k2ri"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D/CollisionShape3D/InteractComponent" unique_id=1938051298]
+shape = SubResource("BoxShape3D_608ji")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1079882529]
+mesh = SubResource("BoxMesh_pbnwl")

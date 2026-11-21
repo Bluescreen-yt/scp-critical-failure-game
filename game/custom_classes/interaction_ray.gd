@@ -37,10 +37,11 @@ func _process(_delta: float) -> void:
 	var is_coliding := is_colliding()
 	var colided_object := get_collider()
 	
+	if (not is_coliding) or (not colided_object is InteractComponent):
+		if currently_hovered_interactable!=null: unhovered_over_interactable.emit(currently_hovered_interactable); currently_hovered_interactable = null # if unhovered
+	
 	if is_coliding and colided_object is InteractComponent: # check if object can actualy be interacted with ( rigidbody = pick up, InteractionComponent = custom )
-		
 		if colided_object != currently_hovered_interactable:
-			if currently_hovered_interactable!=null: unhovered_over_interactable.emit(currently_hovered_interactable) # if unhovered
 			if colided_object!=null: hovered_over_interactable.emit(colided_object) # if hovered
 			hovered_interactable_changed.emit(currently_hovered_interactable, colided_object) # if changed
 			
